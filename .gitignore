@@ -1,0 +1,11 @@
+/data/
+/downloads/
+/weights/
+/results/
+__pycache__/
+.venv/
+*.pt
+*.pth
+*.zip
+*.rar
+*.tar.gz

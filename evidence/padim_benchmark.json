@@ -1,0 +1,16 @@
+{
+  "model": "padim",
+  "device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "batch_size": 1,
+  "image_size": [
+    256,
+    256
+  ],
+  "warmup_images": 10,
+  "measured_images": 115,
+  "latency_median_ms": 3.649300000688527,
+  "latency_p95_ms": 4.712810000637546,
+  "inference_peak_allocated_mib": 193.087890625,
+  "baseline_allocated_mib": 176.587890625,
+  "scope": "CPU resize/normalization, transfer to GPU, model, score/map transfer to CPU, threshold decision; excludes disk IO, decoding, model loading and plotting"
+}

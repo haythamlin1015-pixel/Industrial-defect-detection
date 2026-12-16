@@ -1,0 +1,12 @@
+{
+  "calibration_images": 44,
+  "test_images": 115,
+  "threshold": 41.545219039916994,
+  "image_auroc": 1.0,
+  "recall": 1.0,
+  "false_positive_rate": 0.13636363636363635,
+  "TP": 93,
+  "FN": 0,
+  "FP": 3,
+  "TN": 19
+}
