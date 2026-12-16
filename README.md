@@ -2,14 +2,14 @@
 
 I used PatchCore as an engineering baseline for inspecting metal fasteners. The main question was whether I could reduce false alarms without missing more defective parts, and how much work it takes to bring the detector to a new product.
 
-## What I did
+## Experiments
 
 - **Established a baseline.** I compared PatchCore, PaDiM, EfficientAD, and SimpleNet on the same MVTec AD metal-nut split: 176 normal training images, 44 separate normal calibration images, and 115 test images. Each method used its own 95th-percentile calibration threshold.
 - **Investigated false positives.** Raising digital brightness by 30% increased PatchCore false alarms from 3 to 8 out of 22 normal images at the same threshold. Restricting the heatmap score to the part region or averaging its top 1% did not improve the original-lighting baseline. These are digital brightness tests; they do not establish that physical glare caused the errors.
 - **Separated direct transfer, threshold calibration, and memory-bank adaptation.** A new threshold changed the number of alarms but could not repair poor score rankings. Rebuilding the bank from target normal parts improved rankings while keeping the feature extractor frozen.
 - **Tested rotation handling and measured the cost.** I compared rotated training banks, four-view score fusion, spatial heatmap fusion, and contour-based pose alignment. I then moved the alignment rotation from full resolution to model input resolution and checked which defects the faster version missed.
 
-## Baseline on MVTec AD metal nut
+## MVTec AD Metal Nut Baseline
 
 | Method | Image AUROC | False alarms / 22 | Misses / 93 | Median latency |
 |---|---:|---:|---:|---:|
@@ -20,7 +20,7 @@ I used PatchCore as an engineering baseline for inspecting metal fasteners. The 
 
 Latency is batch-one on an RTX 4070 Ti SUPER, excluding disk I/O, decoding, and model loading. EfficientAD used a 2,000-step training budget. These are results for the tested configurations on one split.
 
-## What improved
+## Results
 
 | Target | Direct transfer AUROC | Threshold-only AUROC | Rebuilt bank AUROC | Rebuilt bank false alarms / misses |
 |---|---:|---:|---:|---|
@@ -37,7 +37,7 @@ The rebuilt banks used only target normal examples for fitting and separate norm
 
 With the same 84/93 detections, the arithmetic mean had the fewest false alarms among the tested four-view fusion rules. The 256×256 alignment pipeline cut median latency by about 49% relative to full-resolution alignment, at the cost of two additional scratch misses. The alignment table uses a separate, paired timing run on 40 predecoded rotated inputs. The rotation tests use digitally transformed images, so they do not establish on-line production performance.
 
-## Repository guide
+## Repository Guide
 
 - `manual_next/` contains the experiment code for brightness, scoring rules, transfer, rotation, and alignment.
 - `evidence/` contains recorded metrics, protocols, and selected diagnostic tables.
