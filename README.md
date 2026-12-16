@@ -2,6 +2,16 @@
 
 I used PatchCore as an engineering baseline for inspecting metal fasteners. The main question was whether I could reduce false alarms without missing more defective parts, and how much work it takes to bring the detector to a new product.
 
+## Visual Results
+
+![Brightness sensitivity and error counts after a 45-degree digital rotation](figures/patchcore_results.png)
+
+The brightness sweep uses a fixed threshold. The rotation comparison reports false alarms among 22 normal images and misses among 93 defective images. [Brightness data](evidence/brightness.csv) · [Rotation data](evidence/fast_alignment.csv)
+
+![Image AUROC for direct transfer and rebuilt normal banks](figures/patchcore_transfer.png)
+
+The rebuilt banks were fitted on target normal parts. These results measure target adaptation and use a separate test set for each target. [M2 results](evidence/m2_transfer.csv) · [CSEM results](evidence/csem_screw_transfer.csv)
+
 ## Experiments
 
 - **Established a baseline.** I compared PatchCore, PaDiM, EfficientAD, and SimpleNet on the same MVTec AD metal-nut split: 176 normal training images, 44 separate normal calibration images, and 115 test images. Each method used its own 95th-percentile calibration threshold.
