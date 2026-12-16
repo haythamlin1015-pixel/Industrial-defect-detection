@@ -8,8 +8,6 @@ I used PatchCore as an engineering baseline for inspecting metal fasteners. The 
 
 The brightness sweep uses a fixed threshold. The rotation comparison reports false alarms among 22 normal images and misses among 93 defective images. [Brightness data](evidence/brightness.csv) · [Rotation data](evidence/fast_alignment.csv)
 
-![Image AUROC for direct transfer and rebuilt normal banks](figures/patchcore_transfer.png)
-
 The rebuilt banks were fitted on target normal parts. These results measure target adaptation and use a separate test set for each target. [M2 results](evidence/m2_transfer.csv) · [CSEM results](evidence/csem_screw_transfer.csv)
 
 ## Experiments
@@ -21,21 +19,15 @@ The rebuilt banks were fitted on target normal parts. These results measure targ
 
 ## MVTec AD Metal Nut Baseline
 
-| Method | Image AUROC | False alarms / 22 | Misses / 93 | Median latency |
-|---|---:|---:|---:|---:|
-| PatchCore | 1.0000 | 3 | 0 | 5.89 ms |
-| PaDiM | 0.9487 | 4 | 8 | 3.65 ms |
-| EfficientAD | 0.9594 | 2 | 7 | 5.78 ms |
-| SimpleNet | 0.9990 | 5 | 0 | 10.90 ms |
+![Baseline heatmap comparing four methods across image AUROC, false alarms, misses, and latency](figures/baseline_heatmap.png)
 
 Latency is batch-one on an RTX 4070 Ti SUPER, excluding disk I/O, decoding, and model loading. EfficientAD used a 2,000-step training budget. These are results for the tested configurations on one split.
 
 ## Results
 
-| Target | Direct transfer AUROC | Threshold-only AUROC | Rebuilt bank AUROC | Rebuilt bank false alarms / misses |
-|---|---:|---:|---:|---|
-| M2 top-view screw head | 0.4577 | 0.4577 | 0.9733 | 27/257 false alarms; 9/279 misses |
-| CSEM top-view slotted screw | 0.0665 | 0.0665 | 0.9695 | 1/19 false alarms; 3/19 misses |
+![Transfer heatmap comparing direct transfer, threshold calibration, and rebuilt-bank AUROC](figures/transfer_heatmap.png)
+
+Rebuilt-bank error counts were 27 false alarms out of 257 and 9 misses out of 279 for M2 screw heads, and 1 false alarm out of 19 and 3 misses out of 19 for CSEM slotted screws.
 
 The rebuilt banks used only target normal examples for fitting and separate normals for calibration. These are **target adaptation** results on held-out samples. The CSEM screw test was split by physical part, with four lighting images scored per part. Its adapted detector ranked whole parts well, but the fused heatmap peak hit the annotated defect in only 2 of 19 defective parts. The separate washer test has no normal test parts, so it only supports reporting defect localization and alarms on defective parts.
 
